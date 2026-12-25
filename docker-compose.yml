@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://tomato:tomato@db:5432/tomato
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: local-compose-secret
+      ENABLE_EVAL: "true"
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin-password
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OFFER_TIMEOUT_MS: ${OFFER_TIMEOUT_MS:-30000}
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: tomato, POSTGRES_PASSWORD: tomato, POSTGRES_DB: tomato }
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tomato"]
+      interval: 2s
+      retries: 20
+  redis:
+    image: redis:7-alpine
