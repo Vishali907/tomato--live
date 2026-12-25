@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { query } from './db.js';
 import { config } from './config.js';
-import { auth, sign } from './lib/auth.js';
+import ... from './auth.js';
 import { AppError, forbidden, notFound } from './lib/errors.js';
 import { point, uuid } from './lib/validate.js';
 import { rateLimit } from './lib/rateLimit.js';
