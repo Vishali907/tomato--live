@@ -1,7 +1,7 @@
 import express from 'express';
 import swaggerUi from 'swagger-ui-express';
 import { router } from './routes.js';
-import { errorHandler, notFound } from './lib/errors.js';
+import { errorHandler, notFound } from './errors.js';
 import { openapi } from './openapi.js';
 import { query } from './db.js';
 import { redis } from './redis.js';
